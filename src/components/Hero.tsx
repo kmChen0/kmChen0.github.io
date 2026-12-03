@@ -105,10 +105,10 @@ export function Hero() {
                 <FaLinkedin size={20} aria-hidden="true" />
                 <span className={styles.profileTooltip} aria-hidden="true">LinkedIn</span>
               </a>
-              {/* <a href="https://researchmap.jp/kmchen" target="_blank" rel="noopener noreferrer" aria-label="researchmap" title="researchmap">
-                <span className={styles.researchmapLabel}>researchmap</span>
+              <a href="https://researchmap.jp/kmchen" target="_blank" rel="noopener noreferrer" aria-label="researchmap" title="researchmap">
+                <Image src="/images/researchmap-icon.png" alt="" width={18} height={18} />
                 <span className={styles.profileTooltip} aria-hidden="true">researchmap</span>
-              </a> */}
+              </a>
               <a href="https://tuchong.com/28077167/" target="_blank" rel="noopener noreferrer" aria-label="Photography" title="My Photography Portfolio">
                 <Camera size={20} aria-hidden="true" />
                 <span className={styles.profileTooltip} aria-hidden="true">Photography</span>

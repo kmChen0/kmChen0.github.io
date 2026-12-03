@@ -80,11 +80,6 @@
   white-space: nowrap;
 }
 
-.researchmapLabel {
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
 .profileLinks a:hover,
 .profileLinks a:focus-visible {
   color: var(--accent-primary);
