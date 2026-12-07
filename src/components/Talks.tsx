@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mic, MapPin, Calendar, ExternalLink } from "lucide-react";
+import { Mic, MapPin, Calendar } from "lucide-react";
 import styles from "./Talks.module.css";
 
 const talks = [
@@ -118,19 +118,19 @@ export function Talks() {
                 <div className={styles.talkDetails}>
                   <div className={styles.detailItem}>
                     <Mic size={16} className={styles.icon} />
-                    <span>{talk.event}</span>
+                    {talk.link ? (
+                      <a href={talk.link} target="_blank" rel="noopener noreferrer" className={styles.eventLink}>
+                        {talk.event}
+                      </a>
+                    ) : (
+                      <span>{talk.event}</span>
+                    )}
                   </div>
                   <div className={styles.detailItem}>
                     <MapPin size={16} className={styles.icon} />
                     <span>{talk.location}</span>
                   </div>
                 </div>
-                
-                {talk.link && (
-                  <a href={talk.link} target="_blank" rel="noopener noreferrer" className={styles.talkLink}>
-                    View Event Details <ExternalLink size={14} />
-                  </a>
-                )}
               </div>
             </motion.div>
           ))}
