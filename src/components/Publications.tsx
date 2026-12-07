@@ -6,6 +6,13 @@ import styles from "./Publications.module.css";
 
 const publications = [
   {
+    title: "Reference Models for Convex Multiobjective Optimization",
+    authors: "Y. Chen, K. Chen, and E. H. Fukuda",
+    venue: "Submitted",
+    year: "2026",
+    type: "Manuscript"
+  },
+  {
     title: "Dual-Inertial Bregman Methods with Energy-Based Safeguarding",
     authors: "K. Chen",
     venue: "Submitted",
@@ -86,8 +93,8 @@ export function Publications() {
     p => p.type === "Peer-reviewed"
   );
 
-  const preprints = publications.filter(
-    p => p.type === "Preprint"
+  const workingPapers = publications.filter(
+    p => p.type === "Preprint" || p.type === "Manuscript"
   );
 
   return (
@@ -181,12 +188,12 @@ export function Publications() {
         <h3 className={styles.categoryTitle}>
           Preprints / Working Papers{" "}
           <span className={styles.countBadge}>
-            ({preprints.length})
+            ({workingPapers.length})
           </span>
         </h3>
 
         <div className={styles.pubList}>
-          {preprints.map((pub, index) => (
+          {workingPapers.map((pub, index) => (
             <motion.div
               key={`preprint-${index}`}
               className={styles.pubCard}
