@@ -1,7 +1,7 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, FileText, FileDown } from "lucide-react";
 import styles from "./Publications.module.css";
 
 const publications = [
@@ -89,13 +89,18 @@ const publications = [
 ];
 
 export function Publications() {
-  const peerReviewed = publications.filter(
-    p => p.type === "Peer-reviewed"
-  );
-
-  const workingPapers = publications.filter(
-    p => p.type === "Preprint" || p.type === "Manuscript"
-  );
+  const groups = [
+    {
+      title: "Journal Publications",
+      papers: publications.filter(pub => pub.type === "Peer-reviewed"),
+      journal: true,
+    },
+    {
+      title: "Preprints / Working Papers",
+      papers: publications.filter(pub => pub.type === "Preprint" || pub.type === "Manuscript"),
+      journal: false,
+    },
+  ];
 
   return (
     <section id="publications" className="section">
@@ -114,147 +119,86 @@ export function Publications() {
           </a>.
         </p>
 
-        <h3 className={styles.categoryTitle}>
-          Journal Publications{" "}
-          <span className={styles.countBadge}>
-            ({peerReviewed.length})
-          </span>
-        </h3>
+        {groups.map(({ title, papers, journal }) => (
+          <Fragment key={title}>
+            <h3 className={styles.categoryTitle}>
+              {title} ({papers.length})
+            </h3>
 
-        <div className={styles.pubList}>
-          {peerReviewed.map((pub, index) => (
-            <motion.div
-              key={index}
-              className={styles.pubCard}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                duration: 0.4,
-                delay: index * 0.06,
-              }}
-            >
-              <div className={styles.pubHeader}>
-                <span className={styles.pubType}>
-                  {pub.type}
-                </span>
+            <div className={styles.pubList}>
+              {papers.map((pub, index) => {
+                const authors = (
+                  <p className={styles.pubAuthors}>
+                    {pub.authors.split(/(\bK\. Chen\b)/g).map((name, position) =>
+                      name === "K. Chen" ? (
+                        <strong key={position} className={styles.me}>{name}</strong>
+                      ) : (
+                        name
+                      )
+                    )}
+                  </p>
+                );
 
-                <span className={styles.pubYear}>
-                  {pub.year}
-                </span>
-              </div>
-
-              <h3 className={styles.pubTitle}>
-                {pub.title}
-              </h3>
-
-              <p className={styles.pubAuthors}>
-                {pub.authors}
-              </p>
-
-              <p className={styles.pubVenue}>
-                {pub.venue}
-              </p>
-
-              <div className={styles.pubLinks}>
-                {pub.doiLink && (
-                  <a
-                    href={pub.doiLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.linkButton}
+                const cardClass = journal ? styles.journalCard : styles.workingCard;
+                return (
+                  <motion.article
+                    key={pub.title}
+                    className={styles.pubCard + " " + cardClass}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.4, delay: index * 0.06 }}
                   >
-                    <FileText size={14} />
-                    DOI: {pub.doi}
-                  </a>
-                )}
+                    <h4 className={styles.pubTitle}>{pub.title}</h4>
+                    <time className={styles.pubYear} dateTime={pub.year}>{pub.year}</time>
+                    {journal && authors}
 
-                {pub.accessLink && (
-                  <a
-                    href={pub.accessLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.linkButton}
-                  >
-                    <ExternalLink size={14} />
-                    {pub.accessLabel || "Access"}
-                  </a>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+                    <div className={styles.pubDetails}>
+                      {journal ? (
+                        <span>{pub.venue}</span>
+                      ) : (
+                        <>
+                          {authors}
+                          <span className={styles.pubStatus}>
+                            {pub.type === "Manuscript" && pub.venue === "Submitted"
+                              ? "Manuscript submitted"
+                              : pub.venue}
+                          </span>
+                        </>
+                      )}
 
-        <h3 className={styles.categoryTitle}>
-          Preprints / Working Papers{" "}
-          <span className={styles.countBadge}>
-            ({workingPapers.length})
-          </span>
-        </h3>
-
-        <div className={styles.pubList}>
-          {workingPapers.map((pub, index) => (
-            <motion.div
-              key={`preprint-${index}`}
-              className={styles.pubCard}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                duration: 0.4,
-                delay: index * 0.06,
-              }}
-            >
-              <div className={styles.pubHeader}>
-                <span className={styles.pubType}>
-                  {pub.type}
-                </span>
-
-                <span className={styles.pubYear}>
-                  {pub.year}
-                </span>
-              </div>
-
-              <h3 className={styles.pubTitle}>
-                {pub.title}
-              </h3>
-
-              <p className={styles.pubAuthors}>
-                {pub.authors}
-              </p>
-
-              <p className={styles.pubVenue}>
-                {pub.venue}
-              </p>
-
-              <div className={styles.pubLinks}>
-                {pub.doiLink && (
-                  <a
-                    href={pub.doiLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.linkButton}
-                  >
-                    <FileText size={14} />
-                    DOI: {pub.doi}
-                  </a>
-                )}
-
-                {pub.accessLink && (
-                  <a
-                    href={pub.accessLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.linkButton}
-                  >
-                    <ExternalLink size={14} />
-                    {pub.accessLabel || "Access"}
-                  </a>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+                      {(pub.doiLink || pub.accessLink) && (
+                        <div className={styles.pubLinks}>
+                          {pub.doiLink && (
+                            <a
+                              href={pub.doiLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={pub.doi ? "DOI: " + pub.doi : undefined}
+                              aria-label={pub.doi ? "DOI: " + pub.doi : undefined}
+                            >
+                              DOI
+                            </a>
+                          )}
+                          {pub.accessLink && (
+                            <a
+                              href={pub.accessLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={pub.accessLabel ? undefined : "Access " + pub.title}
+                            >
+                              {pub.accessLabel || "Access"}
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </Fragment>
+        ))}
       </div>
     </section>
   );
